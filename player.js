@@ -1,0 +1,8 @@
+const by=id=>document.getElementById(id),a=by('audio'),timer=by('timer'),count=by('count'),status=by('status');let until=0,local=null,index=-1;
+function clearTimer(){until=0;timer.value='0';count.textContent=''}
+function tick(){if(!until)return;let s=Math.ceil((until-Date.now())/1000);if(s<=0){a.pause();clearTimer();status.textContent='Sleep timer ended. Playback paused.'}else count.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`}
+timer.onchange=()=>{until=timer.value==='end'?0:Date.now()+Number(timer.value)*60000;count.textContent='';status.textContent=timer.value==='end'?'Playback will stop after this track.':'';if(timer.value==='0')clearTimer();else tick()};setInterval(tick,500);document.addEventListener('visibilitychange',tick);a.addEventListener('timeupdate',tick);window.addEventListener('pageshow',tick);
+function load(url,title,i){if(local&&local!==url){URL.revokeObjectURL(local);local=null}a.src=url;by('title').textContent=title;index=i;status.textContent='';a.play().catch(()=>{status.textContent='Press play to start.'})}
+by('file').onchange=e=>{const file=e.target.files[0];if(!file)return;const url=URL.createObjectURL(file);load(url,file.name.replace(/\.[^./]+$/,''),-1);local=url};
+window.recordings.forEach((r,i)=>{const b=document.createElement('button');b.className='track';b.disabled=!r.url;b.textContent=`0${r.part}　${r.title}${r.url?'':' — not yet available'}`;b.onclick=()=>load(r.url,r.title,i);by('tracks').append(b)});
+a.addEventListener('ended',()=>{if(timer.value==='end'){clearTimer();status.textContent='End of track. Sleep timer stopped playback.';return}const next=window.recordings[index+1];if(index>=0&&next?.url)load(next.url,next.title,index+1)});
