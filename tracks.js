@@ -1,1 +1,1 @@
-window.recordings=[{title:'Master and Disciple',part:1},{title:'At the Heart of the Brotherhoods',part:2}];
+window.recordings=[{"title": "Master and Disciple", "part": 1, "url": "media/part-1-narration.mp3", "film": "media/part-1-film-timed.mp3", "duration": "40:28", "filmTime": "52:09"}, {"title": "At the Heart of the Brotherhoods", "part": 2, "url": "media/part-2-narration.mp3", "film": "media/part-2-film-timed.mp3", "duration": "19:25", "filmTime": "52:29"}];
